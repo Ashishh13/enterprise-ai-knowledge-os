@@ -1,14 +1,11 @@
 import chromadb
 
-from chromadb.config import Settings
-
 from app.retrieval.embedding_model import (
     EmbeddingModel
 )
 
 
 class ChromaVectorStore:
-
 
     def __init__(self):
 
@@ -52,6 +49,18 @@ class ChromaVectorStore:
             for i in range(len(chunks))
         ]
 
+        # CLEAR OLD DATA FIRST
+
+        existing = self.collection.get()
+
+        if existing["ids"]:
+
+            self.collection.delete(
+                ids=existing["ids"]
+            )
+
+        # ADD NEW DATA
+
         self.collection.add(
             documents=texts,
             embeddings=embeddings,
@@ -78,9 +87,8 @@ class ChromaVectorStore:
             n_results=top_k
         )
 
-    def get_all_documents(self):
-        results = self.collection.get()
-
         return results
 
-        
+    def get_all_documents(self):
+
+        return self.collection.get()

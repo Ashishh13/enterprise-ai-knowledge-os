@@ -66,6 +66,8 @@ class HybridRetriever:
             )
         )
 
+        
+
         combined_results = (
             semantic_combined + bm25_results
         )

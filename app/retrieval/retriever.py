@@ -25,4 +25,11 @@ class EnterpriseRetriever:
             )
         )
 
+        if not results:
+
+            return {
+                "documents": [[]],
+                "metadatas": [[]]
+            }
+
         return results
