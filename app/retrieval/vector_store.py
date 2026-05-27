@@ -1,4 +1,5 @@
 import chromadb
+import uuid
 
 from app.retrieval.embedding_model import (
     EmbeddingModel
@@ -44,20 +45,14 @@ class ChromaVectorStore:
             .tolist()
         )
 
+        
+
         ids = [
-            f"chunk_{i}"
-            for i in range(len(chunks))
+             str(uuid.uuid4())
+             for _ in range(len(chunks))
         ]
 
-        # CLEAR OLD DATA FIRST
-
-        existing = self.collection.get()
-
-        if existing["ids"]:
-
-            self.collection.delete(
-                ids=existing["ids"]
-            )
+        
 
         # ADD NEW DATA
 
